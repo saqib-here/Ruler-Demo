@@ -1,0 +1,4 @@
+{
+  "SALEORDER.PRIORITY": "1",
+  "SALEORDER.VERIFICATIONREQUIRED": "#{#saleOrderJson?.get('tags') != null and !#saleOrderJson.get('tags').isJsonNull() ? ((#saleOrderJson.get('tags').getAsString().contains('VERIFY')) ? 'true' : 'false') : 'false'}"
+}

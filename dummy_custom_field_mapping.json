@@ -1,0 +1,8 @@
+[
+  {
+    "Order_Tag": "#{T(com.orderhub.core.utils.JsonUtils).getAsString(#saleOrderJson, 'tags')}"
+  },
+  {
+    "Gift_Note": "#{T(com.orderhub.core.utils.StringUtils).isNotBlank(T(com.orderhub.core.utils.JsonUtils).getAsString(#saleOrderJson, 'note')) ? T(com.orderhub.core.utils.JsonUtils).getAsString(#saleOrderJson, 'note') : 'No note'}"
+  }
+]

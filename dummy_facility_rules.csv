@@ -1,0 +1,19 @@
+name,preference,enabled,condition_expression
+"North Warehouse - store, prepaid",1,1,#{#saleOrder.channel.code == 'DEMO_STORE' and #saleOrder.paymentMethod.code == 'PREPAID' and #allocationCriteria.hasCompleteShortTermInventory()}
+"North Warehouse - store, cash on delivery",2,1,#{#saleOrder.channel.code == 'DEMO_STORE' and #saleOrder.paymentMethod.code == 'COD' and #allocationCriteria.hasCompleteShortTermInventory()}
+"South Warehouse - market, southern states",3,1,"#{#saleOrder.channel.code == 'DEMO_MARKET' and T(com.orderhub.core.utils.StringUtils).equalsAny(#saleOrderItem.shippingAddress.stateCode, 'KA', 'TN') and #allocationCriteria.hasFulfillableInventory()}"
+West Warehouse - business orders with Bulk items,4,1,#{#saleOrder.channel.code == 'DEMO_B2B' and #saleOrder.saleOrderItems.^[itemType.hasAnyTag('Bulk')] != null}
+West Warehouse - Premium items to MH or GJ,5,1,"#{#saleOrderItem.itemType.hasAnyTag('Premium') and T(com.orderhub.core.utils.StringUtils).equalsAny(#saleOrderItem.shippingAddress.stateCode, 'MH', 'GJ')}"
+North Warehouse - Delhi pincodes,6,1,"#{T(com.orderhub.core.utils.StringUtils).equalsAny(#saleOrderItem.shippingAddress.pincode, '110001', '110002', '110003', '110004', '110005')}"
+Gift desk - orders tagged Gift,7,1,"#{T(com.orderhub.services.utils.CustomFieldUtils).getCustomFieldValue(#saleOrder, 'Tags') != null and T(com.orderhub.services.utils.CustomFieldUtils).getCustomFieldValue(#saleOrder, 'Tags').contains('Gift')}"
+Everything except Goa,8,1,"#{!T(com.orderhub.core.utils.StringUtils).equalsAny(#saleOrderItem.shippingAddress.stateCode, 'GA')}"
+PLANTED MISTAKE - missing # on the variable,9,1,#{saleOrder.channel.code == 'DEMO_STORE'}
+PLANTED MISTAKE - and/or without brackets,10,1,#{#saleOrder.channel.code == 'DEMO_MARKET' and #saleOrder.paymentMethod.code == 'COD' or #saleOrder.channel.code == 'DEMO_B2B'}
+PLANTED MISTAKE - misspelled method,11,1,#{#saleOrder.channel.code.equalsIngoreCase('DEMO_STORE')}
+PLANTED MISTAKE - wrong path,12,1,#{#saleOrder.shippingAddress.stateCode == 'MH'}
+PLANTED MISTAKE - misspelled inventory check,13,1,#{#allocationCriteria.hasliveInventory()}
+PLANTED DUPLICATE of the first rule,14,1,#{#saleOrder.channel.code == 'DEMO_STORE' and #saleOrder.paymentMethod.code == 'PREPAID' and #allocationCriteria.hasCompleteShortTermInventory()}
+"PLANTED MISTAKE - plain text, not a rule",15,1,DEMO_STORE orders only
+Catch-all (last resort),99,1,#{true}
+Rule that can never be reached,100,1,#{#saleOrder.channel.code == 'DEMO_B2B' and #saleOrder.paymentMethod.code == 'PREPAID'}
+PLANTED - second catch-all,101,1,#{true}

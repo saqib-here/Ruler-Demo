@@ -1,0 +1,49 @@
+{
+  "_comment": "DUMMY ORDER - every value is invented.",
+  "name": "#DEMO-1001",
+  "tags": "Premium, Gift",
+  "note": "Please add a gift card",
+  "financial_status": "paid",
+  "gateway": "demo_gateway",
+  "payment_gateway_names": [
+    "demo_gateway"
+  ],
+  "source_name": "web",
+  "total_price": "1499.00",
+  "note_attributes": [
+    {
+      "name": "Courier",
+      "value": "Courier A"
+    },
+    {
+      "name": "Delivery Date",
+      "value": "2026-12-24"
+    }
+  ],
+  "customer": {
+    "first_name": "Demo",
+    "last_name": "Customer",
+    "email": "demo.customer@example.com",
+    "accepts_marketing": true,
+    "tags": "vip"
+  },
+  "shipping_address": {
+    "city": "Demo City",
+    "province_code": "KA",
+    "zip": "560001",
+    "country_code": "IN"
+  },
+  "line_items": [
+    {
+      "sku": "DEMO-SKU-001",
+      "title": "Demo Sofa",
+      "quantity": 1,
+      "properties": [
+        {
+          "name": "facility",
+          "value": "DEMO_WH_NORTH"
+        }
+      ]
+    }
+  ]
+}

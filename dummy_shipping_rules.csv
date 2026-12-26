@@ -1,0 +1,16 @@
+name,preference,enabled,condition_expression
+Courier A - light parcels,1,1,#{#shippingPackage.actualWeight > 0 and #shippingPackage.actualWeight <= 500}
+Courier A - medium parcels,2,1,#{#shippingPackage.actualWeight > 500 and #shippingPackage.actualWeight <= 2000}
+Courier B - heavy parcels,3,1,#{#shippingPackage.actualWeight > 2000}
+Courier C - cash on delivery in metros,4,1,"#{#shippingPackage.saleOrder.paymentMethod.code == 'COD' and T(com.orderhub.core.utils.StringUtils).equalsAny(#shippingPackage.shippingAddress.stateCode, 'MH', 'DL', 'KA')}"
+Courier D - everything outside Goa and Delhi,5,1,"#{!T(com.orderhub.core.utils.StringUtils).equalsAny(#shippingPackage.shippingAddress.stateCode, 'GA', 'DL')}"
+Courier E - Bulk items,6,1,#{#shippingPackage.saleOrderItems.^[itemType.hasAnyTag('Bulk')] != null}
+Courier F - gift orders (custom field on the order),7,1,"#{T(com.orderhub.services.utils.CustomFieldUtils).getCustomFieldValue(#shippingPackage.saleOrder, 'Tags') != null and (T(com.orderhub.services.utils.CustomFieldUtils).getCustomFieldValue(#shippingPackage.saleOrder, 'Tags').contains('Gift') or T(com.orderhub.services.utils.CustomFieldUtils).getCustomFieldValue(#shippingPackage.saleOrder, 'Tags').contains('NEXTDAY'))}"
+Courier G - package type A15,8,1,#{#shippingPackage.shippingPackageType.code == 'A15'}
+Courier H - large orders,9,1,#{#shippingPackage.saleOrderItems.size() > 5}
+PLANTED MISTAKE - missing .saleOrder in the path,10,1,#{#shippingPackage.channel.code == 'DEMO_STORE'}
+PLANTED MISTAKE - misspelled payment field,11,1,#{#shippingPackage.saleOrder.paymetmethod.code == 'COD'}
+PLANTED MISTAKE - and/or without brackets,12,1,#{#shippingPackage.saleOrder.channel.code == 'DEMO_STORE' and #shippingPackage.actualWeight < 1000 or #shippingPackage.totalPrice > 5000}
+PLANTED DUPLICATE of Courier A light parcels,13,1,#{#shippingPackage.actualWeight > 0 and #shippingPackage.actualWeight <= 500}
+Catch-all courier,99,1,#{true}
+Rule after the catch-all,100,1,#{#shippingPackage.actualWeight > 10000}
