@@ -1,0 +1,11 @@
+# Forces the light theme on every device (phones in dark mode otherwise show white text on this app's light page).
+[theme]
+base = "light"
+primaryColor = "#272757"
+backgroundColor = "#eeeef6"
+secondaryBackgroundColor = "#f5f5fb"
+textColor = "#1a1a3e"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
